@@ -3,7 +3,7 @@
   "slug": "regula",
   "name": "REGULA — Describe any traditional board or card game in a JSON file and play it — one rules engine for every game",
   "version": "0.2.1",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "Describe any traditional board or card game in a JSON file and play it — one rules engine for every game",
   "egress": [],
   "permissions": [
@@ -16,8 +16,8 @@
     "regula.custom",
     "regula.state"
   ],
-  "sizeBytes": 476801,
-  "sha256": "1c2ae269268fa0ce1e70c93607c6373719b07f5e74eeef554b32356f10cce5ae",
+  "sizeBytes": 476861,
+  "sha256": "6c1d674bed11344578d6732535bfe602dd92201e780c2f04aecb62d1ce6a642e",
   "csp": {
     "present": true,
     "directives": {
@@ -28,7 +28,8 @@
       "base-uri": "'none'",
       "form-action": "'none'",
       "manifest-src": "'self'",
-      "worker-src": "'self'"
+      "worker-src": "'self'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'none'"
