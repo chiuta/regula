@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Unreleased]
 
+### Added
+- “Download record (.txt)” button next to “Copy record”: saves the move record with the game name as a text file; label in all eight languages (non-Romanian wording AI-assisted). Browser test: `test/dlrec.browser.mjs`.
+
 ## [0.2.1] - 2026-11-20
 
 ### Changed

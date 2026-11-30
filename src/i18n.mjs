@@ -29,6 +29,7 @@ const rows = [
   ['btn_hint', 'Sugestie', 'Hint', 'Indice', 'Tipp', 'Pista', 'Suggerimento', 'Tipp', 'Sugestão'],
   ['btn_stop', 'Oprește aici', 'Stop here', 'S’arrêter ici', 'Hier anhalten', 'Parar aquí', 'Fermati qui', 'Megállás itt', 'Parar aqui'],
   ['btn_copy', 'Copiază notația', 'Copy record', 'Copier la notation', 'Notation kopieren', 'Copiar notación', 'Copia notazione', 'Jegyzőkönyv másolása', 'Copiar registo'],
+  ['btn_dlrec', 'Descarcă notația (.txt)', 'Download record (.txt)', 'Télécharger la notation (.txt)', 'Notation herunterladen (.txt)', 'Descargar notación (.txt)', 'Scarica notazione (.txt)', 'Jegyzőkönyv letöltése (.txt)', 'Transferir registo (.txt)'],
   ['copied', 'Copiat.', 'Copied.', 'Copié.', 'Kopiert.', 'Copiado.', 'Copiato.', 'Másolva.', 'Copiado.'],
 
   // stare

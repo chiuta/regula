@@ -389,9 +389,9 @@ function copyText(text, done) {
   try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); return; } } catch (e) { /* trecem la varianta veche */ }
   fallback();
 }
-function downloadText(name, text) {
+function downloadText(name, text, mime) {
   try {
-    var url = URL.createObjectURL(new Blob([text], { type: 'application/json' })), a = document.createElement('a');
+    var url = URL.createObjectURL(new Blob([text], { type: mime || 'application/json' })), a = document.createElement('a');
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   } catch (e) { /* ignorat */ }
@@ -616,7 +616,7 @@ function mount(el, lang) {
     '<div class="rg-choice" id="rg-choice" role="group" hidden></div>' +
     '<div class="rg-scroll"><div class="rg-box" id="rg-box"><div id="rg-svg"></div><div class="rg-ov" id="rg-ov" role="group"></div></div></div><div class="rg-nogame" id="rg-none" hidden></div>' +
     '<h3>' + esc(L.t('h_record')) + '</h3><p class="note">' + esc(L.t('rec_hint')) + '</p><ol class="rg-rec" id="rg-rec"></ol>' +
-    '<p><button type="button" class="btn" id="rg-copy">' + esc(L.t('btn_copy')) + '</button> <span class="rg-copied" id="rg-copied" role="status" aria-live="polite"></span></p>';
+    '<p><button type="button" class="btn" id="rg-copy">' + esc(L.t('btn_copy')) + '</button> <button type="button" class="btn" id="rg-dlrec">' + esc(L.t('btn_dlrec')) + '</button> <span class="rg-copied" id="rg-copied" role="status" aria-live="polite"></span></p>';
   var extra = [['rg-rules-card', 'rg-rules-h', L.t('h_rules'), '<div id="rg-rulesbox"></div>'],
     ['rg-custom-card', 'rg-custom-h', L.t('h_custom'), '<p>' + esc(L.t('custom_hint')) + '</p><label class="rg-f" for="rg-json"><span>' + esc(L.t('lbl_json')) + '</span></label><textarea id="rg-json" class="rg-json" spellcheck="false" rows="14"></textarea>' +
       '<div class="rg-bar"><button type="button" class="btn" id="rg-validate">' + esc(L.t('btn_validate')) + '</button><button type="button" class="btn pri" id="rg-play">' + esc(L.t('btn_play')) + '</button><button type="button" class="btn" id="rg-load">' + esc(L.t('btn_load')) + '</button><button type="button" class="btn" id="rg-down">' + esc(L.t('btn_download')) + '</button></div><div class="rg-cmsg" id="rg-cmsg" role="status" aria-live="polite"></div>'],
@@ -632,6 +632,10 @@ function mount(el, lang) {
   el.querySelector('#rg-redo').addEventListener('click', redo);
   el.querySelector('#rg-hint').addEventListener('click', onHint);
   el.querySelector('#rg-stop').addEventListener('click', onStop);
+  el.querySelector('#rg-dlrec').addEventListener('click', function () {
+    var nm = gameName(S.game, cur.lang), slug = String((S.game && S.game.id) || 'regula').replace(/[^A-Za-z0-9_-]+/g, '-') || 'regula';
+    downloadText(slug + '-notatie.txt', 'Regula — ' + nm + '\n' + recordText() + '\n', 'text/plain;charset=utf-8');
+  });
   el.querySelector('#rg-copy').addEventListener('click', function () { copyText(recordText(), function () { setText(el.querySelector('#rg-copied'), cur.L.t('copied')); }); });
   var ov = el.querySelector('#rg-ov');
   ov.addEventListener('click', function (ev) {
