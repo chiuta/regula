@@ -4,6 +4,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Unreleased
+
+- Keyboard: on the board, Ctrl/Cmd+Z undoes and Ctrl+Y (or Ctrl+Shift+Z) redoes a move. A saved game with more than 5000 moves or invalid move indices is treated as corrupt and ignored at start-up. Tests: `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## 0.2.2 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.

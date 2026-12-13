@@ -681,7 +681,9 @@ export function matchStatus(m) {
   }
   return null;
 }
+export const REPLAY_MAX = 5000;   // o partidă salvată mai lungă este considerată coruptă (evită bucle lungi la pornire)
 export function replay(G, idxs) {
+  if (!Array.isArray(idxs) || idxs.length > REPLAY_MAX) return null;
   const m = newMatch(G);
   for (let i = 0; i < idxs.length; i++) {
     const list = legalActions(G, matchState(m));

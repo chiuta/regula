@@ -4,6 +4,10 @@
 
 Formátum: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Kiadatlan
+
+- Billentyűzet: a táblán a Ctrl/Cmd+Z visszavon, a Ctrl+Y (vagy Ctrl+Shift+Z) újra végrehajt egy lépést. Az 5000-nél több lépést vagy érvénytelen indexeket tartalmazó mentett játék sérültnek számít, és indításkor figyelmen kívül marad. Tesztek: `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## [Kiadatlan]
 
 ## [0.2.1] - 2026-11-20

@@ -286,6 +286,11 @@ function neighborIn(p, dx, dy) {
   return best;
 }
 function onKey(ev) {
+  if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && S.G && S.match) {
+    var zk = String(ev.key || '').toLowerCase();
+    if (zk === 'z' && !ev.shiftKey) { ev.preventDefault(); undo(); return; }
+    if (zk === 'y' || (zk === 'z' && ev.shiftKey)) { ev.preventDefault(); redo(); return; }
+  }
   var b = ev.target && ev.target.closest ? ev.target.closest('.rg-pt') : null;
   if (!b || !S.G) return;
   var p = +b.getAttribute('data-p'), k = ev.key, dx = 0, dy = 0;

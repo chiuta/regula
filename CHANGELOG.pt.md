@@ -4,6 +4,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Não publicado
+
+- Teclado: no tabuleiro, Ctrl/Cmd+Z desfaz e Ctrl+Y (ou Ctrl+Shift+Z) refaz uma jogada. Uma partida guardada com mais de 5000 jogadas ou com índices inválidos é considerada corrompida e ignorada no arranque. Testes: `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## [Não lançado]
 
 ## [0.2.1] - 2026-11-20

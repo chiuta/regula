@@ -4,6 +4,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Nepublicat
+
+- Tastatură: pe tablă, Ctrl/Cmd+Z anulează, iar Ctrl+Y (sau Ctrl+Shift+Z) reface o mutare. O partidă salvată cu peste 5000 de mutări sau cu indici invalizi este considerată coruptă și ignorată la pornire. Teste: `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## [Nelansat]
 
 ## [0.2.1] - 2026-11-20

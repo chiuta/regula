@@ -4,6 +4,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Sin publicar
+
+- Teclado: en el tablero, Ctrl/Cmd+Z deshace y Ctrl+Y (o Ctrl+Mayús+Z) rehace una jugada. Una partida guardada con más de 5000 jugadas o con índices no válidos se considera dañada y se ignora al iniciar. Pruebas: `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## [Sin publicar]
 
 ## [0.2.1] - 2026-11-20

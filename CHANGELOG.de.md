@@ -4,6 +4,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Unveröffentlicht
+
+- Tastatur: Auf dem Brett macht Strg/Cmd+Z einen Zug rückgängig, Strg+Y (oder Strg+Umschalt+Z) stellt ihn wieder her. Eine gespeicherte Partie mit mehr als 5000 Zügen oder ungültigen Indizes gilt als beschädigt und wird beim Start ignoriert. Tests: `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## [Unveröffentlicht]
 
 ## [0.2.1] - 2026-11-20

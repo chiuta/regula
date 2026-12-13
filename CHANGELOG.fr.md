@@ -4,6 +4,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Non publié
+
+- Clavier : sur le plateau, Ctrl/Cmd+Z annule et Ctrl+Y (ou Ctrl+Maj+Z) rétablit un coup. Une partie enregistrée de plus de 5000 coups ou avec des indices invalides est considérée comme corrompue et ignorée au démarrage. Tests : `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## [Non publié]
 
 ## [0.2.1] - 2026-11-20

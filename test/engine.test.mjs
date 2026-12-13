@@ -356,3 +356,13 @@ test('regulile generate acoperă tot ce se afișează: fiecare cheie din explain
   keys.forEach((k) => langs.forEach((l) => { if (!i18n[l][k]) missing.push(l + ':' + k); }));
   assert.deepEqual(missing, []);
 });
+
+test('replay: indici invalizi sau o listă prea lungă (stocare coruptă) dau null, fără buclă lungă', () => {
+  const G = load('alquerque');
+  assert.equal(E.replay(G, 'abc'), null);
+  assert.equal(E.replay(G, null), null);
+  assert.equal(E.replay(G, [0.5]), null);
+  assert.equal(E.replay(G, [-1]), null);
+  assert.equal(E.replay(G, new Array(E.REPLAY_MAX + 1).fill(0)), null);
+  assert.ok(E.replay(G, []), 'lista goală este o partidă validă');
+});

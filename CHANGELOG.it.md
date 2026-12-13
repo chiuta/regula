@@ -4,6 +4,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
+## Non pubblicato
+
+- Tastiera: sulla scacchiera, Ctrl/Cmd+Z annulla e Ctrl+Y (o Ctrl+Maiusc+Z) ripete una mossa. Una partita salvata con più di 5000 mosse o con indici non validi è considerata corrotta e ignorata all'avvio. Test: `test/engine.test.mjs`, `test/ui-undo-keys.e2e.mjs`.
+
 ## [Non rilasciato]
 
 ## [0.2.1] - 2026-11-20
