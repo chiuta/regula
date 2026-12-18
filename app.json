@@ -16,8 +16,8 @@
     "regula.custom",
     "regula.state"
   ],
-  "sizeBytes": 529506,
-  "sha256": "4fe09c126be321a0d7252fb1f54de28ff07bd141b492351e88da2ea3837124d3",
+  "sizeBytes": 531121,
+  "sha256": "ebc6d958ed51b03a9f594d91a89cceb9943b1213b5cdb6233b8df7c79f2d0b5e",
   "csp": {
     "present": true,
     "directives": {
