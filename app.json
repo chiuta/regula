@@ -16,8 +16,8 @@
     "regula.custom",
     "regula.state"
   ],
-  "sizeBytes": 498741,
-  "sha256": "cec193285c7365ded8e269255af03633863d400395d762fc5b5d3359f20cd760",
+  "sizeBytes": 529506,
+  "sha256": "4fe09c126be321a0d7252fb1f54de28ff07bd141b492351e88da2ea3837124d3",
   "csp": {
     "present": true,
     "directives": {
@@ -27,9 +27,9 @@
       "img-src": "'self' data:",
       "base-uri": "'none'",
       "form-action": "'none'",
+      "upgrade-insecure-requests": "''",
       "manifest-src": "'self'",
-      "worker-src": "'self'",
-      "upgrade-insecure-requests": "''"
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "'none'"
@@ -56,18 +56,31 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 64,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
