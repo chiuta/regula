@@ -16,13 +16,13 @@
     "regula.custom",
     "regula.state"
   ],
-  "sizeBytes": 533559,
-  "sha256": "e05fa2630e2e6681f38beb11390f0fc14cdb1a6da4c40b8d34577e250611547e",
+  "sizeBytes": 533552,
+  "sha256": "be04f346fd1aead45a5c21cd77ef1648535502bbe17fe65ec217ad55b17e4347",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "sha256×3",
       "img-src": "'self' data:",
       "base-uri": "'none'",
