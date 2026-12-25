@@ -242,6 +242,48 @@ test('partide aleatorii: nicio excepție, fără mutări doar la sfârșit, pies
   });
 });
 
+test('validarea mutărilor: o plasare respinsă păstrează poziția și istoricul de refacere', () => {
+  const G = load('nine-mens-morris'), m = E.newMatch(G);
+  const first = pick(G, E.matchState(m), '+a1');
+  assert.equal(E.matchPlay(m, first), true);
+  const second = pick(G, E.matchState(m), '+d1');
+  assert.equal(E.matchPlay(m, second), true);
+  E.matchUndo(m);
+
+  const states = structuredClone(m.states), idxs = [...m.idxs];
+  const invalid = [
+    { ...second, to: first.to }, { ...second, to: G.B.n }, { ...second, k: 'step' }
+  ];
+  for (const action of invalid) {
+    assert.equal(E.matchPlay(m, action), false);
+    assert.equal(m.pos, 1);
+    assert.deepEqual(m.states, states);
+    assert.deepEqual(m.idxs, idxs);
+  }
+  assert.equal(E.matchRedo(m), 2);
+  assert.deepEqual(E.matchState(m), states[2]);
+});
+
+test('validarea mutărilor: după închiderea morii trebuie scoasă o piesă adversă', () => {
+  const G = load('nine-mens-morris'), m = E.newMatch(G);
+  for (const move of ['+a1', '+a4', '+d1', '+a7', '+g1']) {
+    assert.equal(E.matchPlay(m, pick(G, E.matchState(m), move)), true);
+  }
+  const before = structuredClone(E.matchState(m));
+  assert.equal(E.matchPlay(m, { k: 'remove', at: G.B.idx.a1 }), false);
+  assert.equal(E.matchPlay(m, { k: 'stop' }), false);
+  assert.deepEqual(E.matchState(m), before);
+  assert.equal(E.matchPlay(m, pick(G, E.matchState(m), '×a4')), true);
+  assert.equal(E.matchState(m).turn, 1);
+});
+
+test('reluarea: indicii mutărilor se validează la fiecare pas', () => {
+  const G = load('nine-mens-morris');
+  // La început sunt 24 de puncte libere, după prima plasare rămân 23.
+  assert.equal(E.replay(G, [23, 22]).pos, 2);
+  for (const index of [-1, 23, 0.5, '0']) assert.equal(E.replay(G, [23, index]), null);
+});
+
 test('anulare și refacere: istoricul se păstrează și se taie la o mutare nouă', () => {
   const G = load('nine-mens-morris');
   const m = E.newMatch(G);
